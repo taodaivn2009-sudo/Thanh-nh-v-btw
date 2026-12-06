@@ -403,7 +403,7 @@ public class GuiWaypointManager extends GuiScreen {
                 Integer.valueOf(this.currentPage + 1),
                 Integer.valueOf(getTotalPages())
         );
-        this.fontRenderer.drawStringWithShadow(pageLabel, panelLeft + 170, footerY + 6, 0x94A3B8);
+        this.drawCenteredString(this.fontRenderer, pageLabel, panelLeft + 198, footerY + 6, 0x94A3B8);
 
         // Restore GL state before drawing standard GuiButtons
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
