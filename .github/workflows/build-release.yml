@@ -1,0 +1,58 @@
+name: Build and Release BTW Locator Bar
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build remapped Server and Client JARs
+        run: ./gradlew build --no-daemon
+
+      - name: Collect remapped release JARs
+        run: |
+          mkdir -p release-artifacts
+          find btw-locator-server/build/libs btw-locator-client/build/libs \
+            -maxdepth 1 -type f -name '*.jar' \
+            ! -name '*-sources.jar' \
+            ! -name '*-dev.jar' \
+            -exec cp -v {} release-artifacts/ \;
+          echo "Collected release artifacts:"
+          ls -lh release-artifacts/
+          SERVER_COUNT=$(find release-artifacts -maxdepth 1 -name 'btw-locator-server-*.jar' | wc -l)
+          CLIENT_COUNT=$(find release-artifacts -maxdepth 1 -name 'btw-locator-client-*.jar' | wc -l)
+          if [ "$SERVER_COUNT" -ne 1 ] || [ "$CLIENT_COUNT" -ne 1 ]; then
+            echo "ERROR: Expected exactly 1 server JAR and 1 client JAR."
+            exit 1
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: BTW Locator Bar Build #${{ github.run_number }}
+          generate_release_notes: true
+          files: |
+            release-artifacts/btw-locator-server-*.jar
+            release-artifacts/btw-locator-client-*.jar

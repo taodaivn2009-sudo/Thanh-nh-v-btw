@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = 'BTW-Gradle'
+            url = 'https://BTW-Community.github.io/BTW-gradle'
+        }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        maven {
+            name = 'Legacy Fabric'
+            url = 'https://maven.legacyfabric.net/'
+        }
+        maven {
+            name = 'Jitpack'
+            url = 'https://jitpack.io'
+        }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'btw-locator-bar'
+
+include 'btw-locator-server'
+include 'btw-locator-client'

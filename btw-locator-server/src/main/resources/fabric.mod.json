@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "btw-locator-server",
+  "version": "${version}",
+  "name": "BTW Locator Bar (Server)",
+  "description": "Server-side opt-in Player Locator Bar for Minecraft 1.6.4 Legacy Fabric + BTW CE 3.1.1. Syncs privacy-safe azimuth, distance tier, and vertical indicators without leaking raw coordinates.",
+  "authors": [
+    "BTW Locator Contributors"
+  ],
+  "license": "MIT",
+  "icon": "assets/btwlocator/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.btwlocator.server.BtwLocatorServerMod"
+    ]
+  },
+  "mixins": [
+    "btw-locator-server.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.19",
+    "minecraft": "${minecraft_version}",
+    "btw": ">=${btw_version}"
+  }
+}

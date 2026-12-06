@@ -1,0 +1,8 @@
+{
+  "name": "BTW Locator Bar",
+  "description": "Minecraft 1.6.4 Legacy Fabric + BTW CE 3.1.1 Player Locator Bar & Waypoints multi-module mod project with interactive HUD simulator and source explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

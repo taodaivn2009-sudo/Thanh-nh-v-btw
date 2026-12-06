@@ -1,0 +1,35 @@
+key.btwlocator.waypoints=Quản lý Điểm Định Vị
+
+gui.btwlocator.title=Điểm Định Vị Cá Nhân
+gui.btwlocator.dimension.overworld=Thế Giới Chính
+gui.btwlocator.dimension.nether=Địa Ngục (Nether)
+gui.btwlocator.dimension.end=The End
+gui.btwlocator.dimension.other=Chiều không gian %s
+gui.btwlocator.default_home=Nhà
+gui.btwlocator.default_point=Điểm #%s
+gui.btwlocator.name_label=Tên điểm định vị
+gui.btwlocator.icon_label=Biểu tượng: %s
+gui.btwlocator.color_label=Màu: %s
+gui.btwlocator.save_here=Lưu vị trí này
+gui.btwlocator.show=Hiện
+gui.btwlocator.hide=Ẩn
+gui.btwlocator.delete=Xóa
+gui.btwlocator.prev_page=< Trang trước
+gui.btwlocator.next_page=Trang sau >
+gui.btwlocator.page_info=Trang %s / %s
+gui.btwlocator.empty=Chưa có điểm định vị nào trong chiều không gian này.
+gui.btwlocator.done=Đóng
+
+gui.btwlocator.icon.house=Nhà
+gui.btwlocator.icon.pickaxe=Mỏ
+gui.btwlocator.icon.star=Ngôi sao
+gui.btwlocator.icon.flag=Cờ
+
+gui.btwlocator.color.red=Đỏ
+gui.btwlocator.color.amber=Vàng cam
+gui.btwlocator.color.emerald=Xanh lá
+gui.btwlocator.color.cyan=Xanh ngọc
+gui.btwlocator.color.blue=Xanh dương
+gui.btwlocator.color.violet=Tím
+gui.btwlocator.color.pink=Hồng
+gui.btwlocator.color.white=Trắng

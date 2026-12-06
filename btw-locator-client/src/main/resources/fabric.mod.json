@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "btw-locator-client",
+  "version": "${version}",
+  "name": "BTW Locator Bar (Client)",
+  "description": "Client-side Minecraft 1.21.6-style Player Locator Bar with live skin heads and personal Waypoints for Minecraft 1.6.4 Legacy Fabric + BTW CE 3.1.1.",
+  "authors": [
+    "BTW Locator Contributors"
+  ],
+  "license": "MIT",
+  "icon": "assets/btwlocator/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.btwlocator.client.BtwLocatorClientMod"
+    ]
+  },
+  "mixins": [
+    "btw-locator-client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.19",
+    "minecraft": "${minecraft_version}",
+    "btw": ">=${btw_version}"
+  }
+}

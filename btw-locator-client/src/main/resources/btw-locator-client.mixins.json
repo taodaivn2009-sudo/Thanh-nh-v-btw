@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.btwlocator.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MinecraftAccessor",
+    "GameSettingsMixin",
+    "MinecraftMixin",
+    "NetClientHandlerMixin",
+    "GuiIngameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

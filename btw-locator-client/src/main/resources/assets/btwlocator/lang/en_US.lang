@@ -1,0 +1,35 @@
+key.btwlocator.waypoints=Waypoints Manager
+
+gui.btwlocator.title=Personal Waypoints
+gui.btwlocator.dimension.overworld=Overworld
+gui.btwlocator.dimension.nether=The Nether
+gui.btwlocator.dimension.end=The End
+gui.btwlocator.dimension.other=Dimension %s
+gui.btwlocator.default_home=Home
+gui.btwlocator.default_point=Waypoint #%s
+gui.btwlocator.name_label=Waypoint Name
+gui.btwlocator.icon_label=Icon: %s
+gui.btwlocator.color_label=Color: %s
+gui.btwlocator.save_here=Save This Spot
+gui.btwlocator.show=Show
+gui.btwlocator.hide=Hide
+gui.btwlocator.delete=Delete
+gui.btwlocator.prev_page=< Prev
+gui.btwlocator.next_page=Next >
+gui.btwlocator.page_info=Page %s / %s
+gui.btwlocator.empty=No waypoints saved in this dimension yet.
+gui.btwlocator.done=Done
+
+gui.btwlocator.icon.house=House
+gui.btwlocator.icon.pickaxe=Mine
+gui.btwlocator.icon.star=Star
+gui.btwlocator.icon.flag=Flag
+
+gui.btwlocator.color.red=Crimson
+gui.btwlocator.color.amber=Amber
+gui.btwlocator.color.emerald=Emerald
+gui.btwlocator.color.cyan=Cyan
+gui.btwlocator.color.blue=Cobalt
+gui.btwlocator.color.violet=Violet
+gui.btwlocator.color.pink=Magenta
+gui.btwlocator.color.white=White

@@ -1,0 +1,104 @@
+plugins {
+    id 'fabric-loom' version '1.4-SNAPSHOT' apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'fabric-loom'
+
+    version = rootProject.mod_version
+    group = rootProject.maven_group
+
+    repositories {
+        maven {
+            name = 'Legacy Fabric'
+            url = 'https://maven.legacyfabric.net'
+        }
+        maven {
+            name = 'Babric'
+            url = 'https://maven.glass-launcher.net/babric'
+        }
+        maven {
+            name = 'Modrinth'
+            url = 'https://api.modrinth.com/maven'
+        }
+        maven {
+            name = 'BTW-Maven'
+            url = 'https://btw-community.github.io/btw-mvn/'
+        }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+    }
+
+    loom {
+        setIntermediaryUrl('https://maven.legacyfabric.net/net/legacyfabric/intermediary/%1$s/intermediary-%1$s-v2.jar')
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    def lwjglVersion = System.getProperty("os.name").toLowerCase().contains("mac") ? "2.9.1" : "2.9.0"
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+        mappings "btw.community:mappings:${rootProject.mappings_version}"
+        modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+        modCompileOnly "maven.modrinth:btwce:${rootProject.btw_version}:intermediary"
+
+        implementation "org.lwjgl.lwjgl:lwjgl_util:${lwjglVersion}"
+        implementation "org.lwjgl.lwjgl:lwjgl:${lwjglVersion}"
+        implementation "org.lwjgl.lwjgl:lwjgl-platform:${lwjglVersion}"
+        implementation 'com.google.guava:guava:14.0.1'
+        implementation 'com.google.code.gson:gson:2.2.2'
+        implementation 'org.apache.logging.log4j:log4j-core:2.19.0'
+        implementation 'org.apache.logging.log4j:log4j-api:2.19.0'
+    }
+
+    configurations.all {
+        resolutionStrategy {
+            dependencySubstitution {
+                substitute module('org.lwjgl.lwjgl:lwjgl_util:2.9.1-nightly-20130708-debug3') with module("org.lwjgl.lwjgl:lwjgl_util:${lwjglVersion}")
+                substitute module('org.lwjgl.lwjgl:lwjgl:2.9.1-nightly-20130708-debug3') with module("org.lwjgl.lwjgl:lwjgl:${lwjglVersion}")
+            }
+            force "org.lwjgl.lwjgl:lwjgl-platform:${lwjglVersion}"
+        }
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 17
+    }
+
+    processResources {
+        def props = [
+            'version'          : project.version,
+            'minecraft_version': rootProject.minecraft_version,
+            'btw_version'      : rootProject.btw_version,
+            'loader_version'   : rootProject.loader_version
+        ]
+        inputs.properties props
+        filesMatching('fabric.mod.json') {
+            expand props
+        }
+    }
+
+    jar {
+        archiveClassifier.set('dev')
+        from(rootProject.file('LICENSE')) {
+            rename { "${it}_${project.base.archivesName.get()}" }
+        }
+    }
+
+    remapJar {
+        inputFile.set(tasks.jar.archiveFile)
+        archiveClassifier.set('')
+    }
+}
