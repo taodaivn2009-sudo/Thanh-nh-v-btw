@@ -39,13 +39,18 @@ public final class ServerLocatorManager {
     private ServerLocatorManager() {
     }
 
+    private static String getPlayerName(EntityPlayerMP player) {
+        return player == null ? null : player.getCommandSenderName();
+    }
+
     /**
      * Handles incoming BTWLoc|Hello handshake from a client.
      * Opts the player into receiving locator packets and sends them the current name table
      * plus an immediate location sync.
      */
     public static void handleHello(EntityPlayerMP player, byte[] data) {
-        if (player == null || player.username == null) {
+        String username = getPlayerName(player);
+        if (username == null) {
             return;
         }
         int clientVersion = ServerProtocol.readHelloVersion(data);
@@ -53,9 +58,9 @@ public final class ServerLocatorManager {
             return;
         }
 
-        ensurePlayerId(player.username);
-        subscribedPlayers.add(player.username);
-        lastKnownDimensions.put(player.username, player.dimension);
+        ensurePlayerId(username);
+        subscribedPlayers.add(username);
+        lastKnownDimensions.put(username, player.dimension);
 
         // Send full playerId <-> username table to the newly subscribed client
         sendNamesToPlayer(player);
@@ -77,11 +82,12 @@ public final class ServerLocatorManager {
      * Registers their playerId and broadcasts updated BTWLoc|Names ONLY to subscribed clients.
      */
     public static void onPlayerLoggedIn(EntityPlayerMP player) {
-        if (player == null || player.username == null) {
+        String username = getPlayerName(player);
+        if (username == null) {
             return;
         }
-        ensurePlayerId(player.username);
-        lastKnownDimensions.put(player.username, player.dimension);
+        ensurePlayerId(username);
+        lastKnownDimensions.put(username, player.dimension);
         broadcastNamesToSubscribed(MinecraftServer.getServer());
         immediateSyncRequested = true;
     }
@@ -92,10 +98,10 @@ public final class ServerLocatorManager {
      * BTWLoc|Names to remaining subscribed clients, and forces an immediate Sync refresh.
      */
     public static void onPlayerLoggedOut(EntityPlayerMP player) {
-        if (player == null || player.username == null) {
+        String username = getPlayerName(player);
+        if (username == null) {
             return;
         }
-        String username = player.username;
         subscribedPlayers.remove(username);
         lastKnownDimensions.remove(username);
         Short removedId = usernameToId.remove(username);
@@ -114,8 +120,9 @@ public final class ServerLocatorManager {
      * Called immediately when a player dies or changes dimensions (Overworld <-> Nether <-> End).
      */
     public static void onPlayerStateChanged(EntityPlayerMP player) {
-        if (player != null && player.username != null) {
-            lastKnownDimensions.put(player.username, player.dimension);
+        String username = getPlayerName(player);
+        if (username != null) {
+            lastKnownDimensions.put(username, player.dimension);
         }
         immediateSyncRequested = true;
         MinecraftServer server = MinecraftServer.getServer();
@@ -239,9 +246,10 @@ public final class ServerLocatorManager {
         List<EntityPlayerMP> online = getOnlinePlayers(server);
         Set<String> onlineNames = new HashSet<String>(online.size());
         for (EntityPlayerMP p : online) {
-            if (p != null && p.username != null) {
-                onlineNames.add(p.username);
-                ensurePlayerId(p.username);
+            String name = getPlayerName(p);
+            if (name != null) {
+                onlineNames.add(name);
+                ensurePlayerId(name);
             }
         }
 
@@ -274,12 +282,13 @@ public final class ServerLocatorManager {
     private static boolean detectDimensionChanges(MinecraftServer server) {
         boolean changed = false;
         for (EntityPlayerMP p : getOnlinePlayers(server)) {
-            if (p == null || p.username == null) {
+            String name = getPlayerName(p);
+            if (name == null) {
                 continue;
             }
-            Integer prevDim = lastKnownDimensions.get(p.username);
+            Integer prevDim = lastKnownDimensions.get(name);
             if (prevDim == null || prevDim.intValue() != p.dimension) {
-                lastKnownDimensions.put(p.username, p.dimension);
+                lastKnownDimensions.put(name, p.dimension);
                 changed = true;
             }
         }
@@ -294,10 +303,8 @@ public final class ServerLocatorManager {
 
         List<EntityPlayerMP> online = getOnlinePlayers(server);
         for (EntityPlayerMP observer : online) {
-            if (observer == null || observer.username == null) {
-                continue;
-            }
-            if (!subscribedPlayers.contains(observer.username)) {
+            String obsName = getPlayerName(observer);
+            if (obsName == null || !subscribedPlayers.contains(obsName)) {
                 continue;
             }
             syncSingleObserverWithList(observer, online);
@@ -305,7 +312,8 @@ public final class ServerLocatorManager {
     }
 
     private static void syncSingleObserver(MinecraftServer server, EntityPlayerMP observer) {
-        if (observer == null || !subscribedPlayers.contains(observer.username)) {
+        String obsName = getPlayerName(observer);
+        if (obsName == null || !subscribedPlayers.contains(obsName)) {
             return;
         }
         syncSingleObserverWithList(observer, getOnlinePlayers(server));
@@ -322,7 +330,11 @@ public final class ServerLocatorManager {
             if (!PlayerVisibilityFilter.isTargetVisibleTo(observer, target)) {
                 continue;
             }
-            short targetId = ensurePlayerId(target.username);
+            String targetName = getPlayerName(target);
+            if (targetName == null) {
+                continue;
+            }
+            short targetId = ensurePlayerId(targetName);
             double dx = target.posX - observer.posX;
             double dy = target.posY - observer.posY;
             double dz = target.posZ - observer.posZ;
@@ -346,14 +358,16 @@ public final class ServerLocatorManager {
         }
         Packet250CustomPayload namesPacket = ServerProtocol.createNamesPacket(idToUsername);
         for (EntityPlayerMP player : getOnlinePlayers(server)) {
-            if (player != null && player.username != null && subscribedPlayers.contains(player.username)) {
+            String name = getPlayerName(player);
+            if (name != null && subscribedPlayers.contains(name)) {
                 sendPacketSafe(player, namesPacket);
             }
         }
     }
 
     private static void sendNamesToPlayer(EntityPlayerMP player) {
-        if (player == null || player.username == null || !subscribedPlayers.contains(player.username)) {
+        String name = getPlayerName(player);
+        if (name == null || !subscribedPlayers.contains(name)) {
             return;
         }
         Packet250CustomPayload namesPacket = ServerProtocol.createNamesPacket(idToUsername);
@@ -366,7 +380,8 @@ public final class ServerLocatorManager {
         }
         Packet250CustomPayload emptyPacket = ServerProtocol.createEmptySyncPacket();
         for (EntityPlayerMP player : getOnlinePlayers(server)) {
-            if (player != null && player.username != null && subscribedPlayers.contains(player.username)) {
+            String name = getPlayerName(player);
+            if (name != null && subscribedPlayers.contains(name)) {
                 sendPacketSafe(player, emptyPacket);
             }
         }
@@ -376,6 +391,6 @@ public final class ServerLocatorManager {
         if (player == null || player.playerNetServerHandler == null || packet == null) {
             return;
         }
-        player.playerNetServerHandler.sendPacketToPlayer(packet);
+        player.playerNetServerHandler.sendPacket(packet);
     }
 }

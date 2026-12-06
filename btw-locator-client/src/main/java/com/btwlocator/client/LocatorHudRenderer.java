@@ -1,7 +1,6 @@
 package com.btwlocator.client;
 
 import net.minecraft.src.EntityClientPlayerMP;
-import net.minecraft.src.Gui;
 import net.minecraft.src.Minecraft;
 import net.minecraft.src.ResourceLocation;
 import net.minecraft.src.ScaledResolution;
@@ -30,6 +29,8 @@ public final class LocatorHudRenderer {
             new ResourceLocation("btwlocator", "textures/gui/arrow_up.png");
     public static final ResourceLocation TEX_ARROW_DOWN =
             new ResourceLocation("btwlocator", "textures/gui/arrow_down.png");
+    private static final ResourceLocation VANILLA_ICONS =
+            new ResourceLocation("textures/gui/icons.png");
 
     private static final int BAR_WIDTH = 182;
     private static final int BAR_HEIGHT = 5;
@@ -173,7 +174,7 @@ public final class LocatorHudRenderer {
             GL11.glEnable(GL11.GL_TEXTURE_2D);
             GL11.glEnable(GL11.GL_ALPHA_TEST);
             GL11.glDisable(GL11.GL_BLEND);
-            mc.getTextureManager().bindTexture(Gui.icons);
+            mc.getTextureManager().bindTexture(VANILLA_ICONS);
         }
     }
 

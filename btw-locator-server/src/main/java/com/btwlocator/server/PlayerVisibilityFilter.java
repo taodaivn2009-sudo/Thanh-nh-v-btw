@@ -30,7 +30,12 @@ public final class PlayerVisibilityFilter {
         if (observer == null || target == null) {
             return false;
         }
-        if (observer == target || observer.username.equals(target.username)) {
+        if (observer == target) {
+            return false;
+        }
+        String obsName = observer.getCommandSenderName();
+        String tgtName = target.getCommandSenderName();
+        if (obsName != null && obsName.equals(tgtName)) {
             return false;
         }
         if (!observer.isEntityAlive() || !target.isEntityAlive()) {
