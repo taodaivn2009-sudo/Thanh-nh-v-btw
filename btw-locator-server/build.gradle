@@ -1,3 +1,7 @@
 base {
     archivesName = 'btw-locator-server'
 }
+
+dependencies {
+    modCompileOnly "maven.modrinth:btwce:${rootProject.btw_version}:intermediary"
+}
